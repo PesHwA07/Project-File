@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+        --color-background: #0c0e12;
+        --color-surface-dim: #0c0e12;
+        --color-surface: #0c0e12;
+        --color-surface-bright: #292c33;
+        --color-surface-container-lowest: #000000;
+        --color-surface-container-low: #111318;
+        --color-surface-container: #171a1f;
+        --color-surface-container-high: #1d2025;
+        --color-surface-container-highest: #23262c;
+        --color-surface-tint: #3fff8b;
+        
+        --color-on-surface: #f6f6fc;
+        --color-on-surface-variant: #aaabb0;
+        --color-inverse-surface: #f9f9ff;
+        --color-inverse-on-surface: #53555a;
+        
+        --color-outline: #74757a;
+        --color-outline-variant: rgba(70, 72, 77, 0.15); /* #46484d at 15% */
+        
+        --color-primary: #3fff8b;
+        --color-primary-container: #13ea79;
+        --color-on-primary: #005d2c;
+        
+        --color-secondary: #fdd400;
+        --color-secondary-container: #705d00;
+        --color-on-secondary: #594a00;
+        
+        --color-tertiary: #ff7076;
+        --color-tertiary-container: #fe1543;
+        --color-error: #ff716c;
+        
+        --shadow-ambient: 0px 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--color-background);
+        color: var(--color-on-surface);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        letter-spacing: -0.01em;
+    }
+
+/* The Kinetic Observatory Glass Panel */
+.glass-panel {
+        background-color: rgba(23, 26, 31, 0.6); /* surface-container @ 60% */
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        /* Ghost border for accessibility */
+        border: 1px solid var(--color-outline-variant);
+        /* Light catch simulation on top and left edges */
+        box-shadow: 
+            inset 1px 1px 0px 0px rgba(246, 246, 252, 0.1), /* on-surface @ 10% */
+            var(--shadow-ambient);
+        border-radius: 16px;
+    }
+
+    /* Nested Content Recessed Panel */
+    .recessed-panel {
+        background-color: rgba(0, 0, 0, 0.3); /* lowest */
+        border-radius: 12px;
+        box-shadow: inset 0px 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Pulled closer elements */
+    .floating-card {
+        background-color: var(--color-surface-container-high);
+        border-radius: 12px;
+        border: 1px solid var(--color-outline-variant);
+    }
+
+    /* Neon Pulse Button */
+    .btn-neon {
+        background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container));
+        color: var(--color-on-primary);
+        font-weight: 700;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        border: none;
+        position: relative;
+    }
+    
+    .btn-neon:hover {
+        box-shadow: 0 0 12px 2px rgba(63, 255, 139, 0.2); /* primary glow */
+        transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+        color: var(--color-primary);
+        background: transparent;
+        border: none;
+        padding: 0.5rem;
+        transition: background-color 0.2s ease;
+        border-radius: 8px;
+    }
+    .btn-ghost:hover {
+        background-color: rgba(63, 255, 139, 0.1);
+    }
+
+    /* Input Fields */
+    .input-ghost {
+        background-color: var(--color-surface-container-lowest);
+        border: 1px solid var(--color-outline-variant);
+        color: var(--color-on-surface);
+        border-radius: 8px;
+        transition: border-color 0.3s ease;
+    }
+    .input-ghost:focus {
+        outline: none;
+        border-color: rgba(63, 255, 139, 0.4); /* Primary at 40% */
+    }
+    .input-ghost::placeholder {
+        color: var(--color-on-surface-variant);
+    }
+
+    /* Traffic State Markers for map */
+    .marker-neon {
+        text-align: center;
+        color: var(--color-surface-dim);
+        border-radius: 50%;
+        line-height: 32px;
+        font-size: 14px;
+        font-weight: 800;
+        width: 32px;
+        height: 32px;
+        position: relative;
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .marker-neon::after {
+        content: '';
+        position: absolute;
+        top: -6px; left: -6px; right: -6px; bottom: -6px;
+        border-radius: 50%;
+        opacity: 0.2;
+        z-index: -1;
+    }
+
+    .marker-green { background-color: var(--color-primary); }
+    .marker-green::after { background-color: var(--color-primary); box-shadow: 0 0 15px var(--color-primary); }
+    
+    .marker-yellow { background-color: var(--color-secondary); }
+    .marker-yellow::after { background-color: var(--color-secondary); box-shadow: 0 0 15px var(--color-secondary); }
+    
+    .marker-red { background-color: var(--color-tertiary-container); color: var(--color-on-surface); }
+    .marker-red::after { background-color: var(--color-tertiary-container); box-shadow: 0 0 15px var(--color-tertiary-container); }
+    
+    .marker-offline { background-color: var(--color-on-surface-variant); color: var(--color-surface-dim); }
+    
+    .marker-neon:hover {
+        transform: scale(1.15) translateY(-5px);
+        z-index: 1000 !important;
+    }
+
+    .marker-selected {
+        transform: scale(1.2) translateY(-5px);
+        box-shadow: 0 0 0 2px var(--color-on-surface);
+    }
+
+    /* Emergency State */
+    .emergency-pulse {
+        animation: radial-pulse-red 1.5s infinite;
+    }
+    
+    @keyframes radial-pulse-red {
+        0% { box-shadow: 0 0 0 0 rgba(254, 21, 67, 0.7); }
+        70% { box-shadow: 0 0 0 20px rgba(254, 21, 67, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(254, 21, 67, 0); }
+    }
+
+    /* Typography Utilities */
+    .text-display { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .text-title { font-size: 1.25rem; font-weight: 600; color: var(--color-on-surface-variant); }
+    .text-label { font-size: 0.75rem; font-weight: 500; color: var(--color-inverse-on-surface); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Map UI Overrides */
+    .leaflet-container {
+        font-family: 'Inter', sans-serif;
+        background: var(--color-surface-dim) !important;
+    }
+    .leaflet-control-zoom a {
+        background-color: rgba(23, 26, 31, 0.8) !important;
+        color: var(--color-on-surface) !important;
+        border: 1px solid var(--color-outline-variant) !important;
+        backdrop-filter: blur(10px);
+    }
+    .leaflet-control-zoom a:hover {
+        background-color: var(--color-surface-container-high) !important;
+        color: var(--color-primary) !important;
+    }
+    .leaflet-control-attribution {
+        background-color: rgba(0,0,0,0.5) !important;
+        color: var(--color-on-surface-variant) !important;
+        backdrop-filter: blur(4px);
+    }
+    .leaflet-control-attribution a {
+        color: var(--color-primary) !important;
+    }
+
+    /* Hide scrollbar for clean look */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--color-outline-variant); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-on-surface-variant); }
+
+/* Animations */
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; backdrop-filter: blur(0px); }
+    to { opacity: 1; backdrop-filter: blur(24px); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; backdrop-filter: blur(24px); }
+    to { opacity: 0; backdrop-filter: blur(0px); }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-down {
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.animate-fade-out {
+    animation: fadeOut 0.3s ease forwards;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+    background-color: rgba(12, 14, 18, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 50;
+}
